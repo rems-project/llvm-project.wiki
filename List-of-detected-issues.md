@@ -2,7 +2,7 @@
 | Warning description | Checker | Explanation |
 | :------------------ | :------ | :--- |
 |Storing capabilities at unaligned addresses| [optin.portability.PointerAlignment](Checkers#pointer-alignment) | _CHERI C/C++ Programming Guide_ §4.2.2 | 
-|Capability‑unaware implementation of copy/swap routines| [cheri.CapabilityCopy](CapabilityCopy) | _CHERI C/C++ Programming Guide_ §4.2 |
+|Capability‑unaware implementation of copy/swap routines| [cheri.CapabilityCopy](Checkers#capability-copy) | _CHERI C/C++ Programming Guide_ §4.2 |
 |Pointer passed through non‑capability integer type| [cheri.ProvenanceSource](Checkers#provenance-source) | _CHERI C/C++ Programming Guide_ §4.2.3 |
 
 ### Provenance issues with `(u)intptr_t`
@@ -16,16 +16,16 @@
 ### Sizeof assumptions
 | Warning description | Checker | Explanation |
 | :------------------ | :------ | :--- |
-|Allocator sizeof operand mismatch| unix.MallocSizeof |
+|Allocator sizeof operand mismatch| [unix.MallocSizeof](https://clang.llvm.org/docs/analyzer/checkers.html#unix-mallocsizeof-c) |
 |Assuming `sizeof(void*) <= 8`|
 
 ### CHERI‑incompatible patterns
 | Warning description | Checker | Explanation |
 | :------------------ | :------ | :--- |
-|Use fixed address| alpha.core.FixedAddr |
-|Subtraction of pointers pointing to disctinct objects| alpha.core.PointerSub |
+|Use fixed address| [alpha.core.FixedAddr](https://clang.llvm.org/docs/analyzer/checkers.html#id143) |
+|Subtraction of pointers pointing to disctinct objects| [alpha.core.PointerSub](https://clang.llvm.org/docs/analyzer/checkers.html#id146) |
 
 ### Other
 | Warning description | Checker | Explanation |
 | :------------------ | :------ | :--- |
-|Part of capability value used in binary operator| [cheri.CapabilityCopy](CapabilityCopy) | _CHERI C/C++ Programming Guide_ §4.6 |
+|Part of capability value used in binary operator| [cheri.CapabilityCopy](Checkers#capability-copy) | _CHERI C/C++ Programming Guide_ §4.6 |
