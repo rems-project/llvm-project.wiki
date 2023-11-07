@@ -2,16 +2,16 @@
 | Warning description | Checker | Explanation |
 | :------------------ | :------ | :--- |
 |Storing capabilities at unaligned addresses| [optin.portability.PointerAlignment](CHERI-CSA-Checkers#pointer-alignment) | _CHERI C/C++ Programming Guide_ §4.2.2 | 
-|Capability‑unaware implementation of copy/swap routines| [cheri.CapabilityCopy](Checkers#capability-copy) | _CHERI C/C++ Programming Guide_ §4.2 |
-|Pointer passed through non‑capability integer type| [cheri.ProvenanceSource](Checkers#provenance-source) | _CHERI C/C++ Programming Guide_ §4.2.3 |
+|Capability‑unaware implementation of copy/swap routines| [cheri.CapabilityCopy](CHERI-CSA-Checkers#capability-copy) | _CHERI C/C++ Programming Guide_ §4.2 |
+|Pointer passed through non‑capability integer type| [cheri.ProvenanceSource](CHERI-CSA-Checkers#provenance-source) | _CHERI C/C++ Programming Guide_ §4.2.3 |
 
 ### Provenance issues with `(u)intptr_t`
 | Warning description | Checker | Explanation |
 | :------------------ | :------ | :--- |
-|Invalid (`NULL`‑derived) capability used as pointer| [cheri.ProvenanceSource](Checkers#provenance-source) | _CHERI C/C++ Programming Guide_ §4.2.3 |
-|`(u)intptr_t` arithmetic with ambiguous provenance source | [cheri.ProvenanceSource](Checkers#provenance-source) | _CHERI C/C++ Programming Guide_ §4.2.3 |
-|`(u)intptr_t` value with ambiguous provenance used as pointer | [cheri.ProvenanceSource](Checkers#provenance-source) | _CHERI C/C++ Programming Guide_ §4.2.3 |
-|Pointer difference as `(u)intptr_t` capability| [cheri.ProvenanceSource](Checkers#provenance-source) |
+|Invalid (`NULL`‑derived) capability used as pointer| [cheri.ProvenanceSource](CHERI-CSA-Checkers#provenance-source) | _CHERI C/C++ Programming Guide_ §4.2.3 |
+|`(u)intptr_t` arithmetic with ambiguous provenance source | [cheri.ProvenanceSource](CHERI-CSA-Checkers#provenance-source) | _CHERI C/C++ Programming Guide_ §4.2.3 |
+|`(u)intptr_t` value with ambiguous provenance used as pointer | [cheri.ProvenanceSource](CHERI-CSA-Checkers#provenance-source) | _CHERI C/C++ Programming Guide_ §4.2.3 |
+|Pointer difference as `(u)intptr_t` capability| [cheri.ProvenanceSource](CHERI-CSA-Checkers#provenance-source) |
 
 ### Sizeof assumptions
 | Warning description | Checker | Explanation |
@@ -28,4 +28,4 @@
 ### Other
 | Warning description | Checker | Explanation |
 | :------------------ | :------ | :--- |
-|Part of capability value used in binary operator| [cheri.CapabilityCopy](Checkers#capability-copy) | _CHERI C/C++ Programming Guide_ §4.6 |
+|Part of capability value used in binary operator| [cheri.CapabilityCopy](CHERI-CSA-Checkers#capability-copy) | _CHERI C/C++ Programming Guide_ §4.6 |
