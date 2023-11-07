@@ -1,19 +1,31 @@
-| Warning description | Checker | Link |
+### Accidental loss of tag
+| Warning description | Checker | Explanation |
 | :------------------ | :------ | :--- |
-|_Accidental loss of tag_|
-|Storing capabilities at unaligned addresses|
-|Capability‑unaware implementation of copy/swap routines|
-|Pointer passed through non‑capability integer type|
-|_Provenance issues with_ `(u)intptr_t`|
-|Invalid (`NULL`‑derived) capability used as pointer|
-|`(u)intptr_t` arithmetic with ambiguous provenance source
-|`(u)intptr_t` value with ambiguous provenance used as pointer
-|Pointer difference as `(u)intptr_t` capability|
-|_Sizeof assumptions_|
-|Allocator sizeof operand mismatch|
+|Storing capabilities at unaligned addresses| [optin.portability.PointerAlignment](PointerAlignment) | _CHERI C/C++ Programming Guide_ §4.2.2 | 
+|Capability‑unaware implementation of copy/swap routines| [cheri.CapabilityCopy](CapabilityCopy) | _CHERI C/C++ Programming Guide_ §4.2 |
+|Pointer passed through non‑capability integer type| [cheri.ProvenanceSource](ProvenanceSource) | _CHERI C/C++ Programming Guide_ §4.2.3 |
+
+### Provenance issues with_ `(u)intptr_t`
+| Warning description | Checker | Explanation |
+| :------------------ | :------ | :--- |
+|Invalid (`NULL`‑derived) capability used as pointer| [cheri.ProvenanceSource](ProvenanceSource) | _CHERI C/C++ Programming Guide_ §4.2.3 |
+|`(u)intptr_t` arithmetic with ambiguous provenance source | [cheri.ProvenanceSource](ProvenanceSource) | _CHERI C/C++ Programming Guide_ §4.2.3 |
+|`(u)intptr_t` value with ambiguous provenance used as pointer | [cheri.ProvenanceSource](ProvenanceSource) | _CHERI C/C++ Programming Guide_ §4.2.3 |
+|Pointer difference as `(u)intptr_t` capability| [cheri.ProvenanceSource](ProvenanceSource) |
+
+### Sizeof assumptions
+| Warning description | Checker | Explanation |
+| :------------------ | :------ | :--- |
+|Allocator sizeof operand mismatch| unix.MallocSizeof |
 |Assuming `sizeof(void*) <= 8`|
-|_CHERI‑incompatible patterns_|
-|Use fixed address|
-|Subtraction of pointers pointing to disctinct objects|
-|_Other_|
-|Part of capability value used in binary operator|
+
+### CHERI‑incompatible patterns
+| Warning description | Checker | Explanation |
+| :------------------ | :------ | :--- |
+|Use fixed address| alpha.core.FixedAddr |
+|Subtraction of pointers pointing to disctinct objects| alpha.core.PointerSub |
+
+### Other
+| Warning description | Checker | Explanation |
+| :------------------ | :------ | :--- |
+|Part of capability value used in binary operator| [cheri.CapabilityCopy](CapabilityCopy) | _CHERI C/C++ Programming Guide_ §4.6 |
