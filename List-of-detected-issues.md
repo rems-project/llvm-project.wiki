@@ -1,7 +1,7 @@
 ### Accidental loss of tag
 | Warning description | Checker | Explanation |
 | :------------------ | :------ | :--- |
-|Storing capabilities at unaligned addresses| [optin.portability.PointerAlignment](Checkers#pointer-alignment) | _CHERI C/C++ Programming Guide_ §4.2.2 | 
+|Storing capabilities at unaligned addresses| [optin.portability.PointerAlignment](CHERI-CSA-Checkers#pointer-alignment) | _CHERI C/C++ Programming Guide_ §4.2.2 | 
 |Capability‑unaware implementation of copy/swap routines| [cheri.CapabilityCopy](Checkers#capability-copy) | _CHERI C/C++ Programming Guide_ §4.2 |
 |Pointer passed through non‑capability integer type| [cheri.ProvenanceSource](Checkers#provenance-source) | _CHERI C/C++ Programming Guide_ §4.2.3 |
 
