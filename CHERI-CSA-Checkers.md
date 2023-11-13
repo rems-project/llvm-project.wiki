@@ -16,6 +16,29 @@ void** foo(void) {
 }
 ```
 
+Currently, this checker (deliberately) does not take into account:
+* alignment of static and automatic allocations, enforced by current ABI (other than implied by variable types),
+* alignment of fields that is guaranteed implicitly by the alignment of the whole object and current field offset.
+
+Therefore, a variable or field may always be correctly aligned at runtime due to current ABI restrictions or structure layout, but still
+ reported by the checker. This is not considered a False Positive, as relying on this could make the code less portable and easier to break in the future. Specifying expected alignment explicitly is recommended for this case.
+
+**Example:**
+```c
+#define N 100
+struct S { // aligned as (void*)
+  int a[N];
+  
+  // offsetof(struct S, f) == 400  =>  field f is always 16-byte aligned
+  char f[N]; /* Warn: Original allocation of type 'char [100]' which has an alignment requirement 1 bytes */
+
+  void *p;
+} s;
+
+/* Warn: Pointer value aligned to a 1 byte boundary cast to type 'uintptr_t * __capability' with required capability alignment 16 bytes*/
+uintptr_t *t = (uintptr_t*)&s.f;
+```
+
 See _CHERI C/C++ Programming Guide_ §4.2.2.
 
 # Provenance Source
