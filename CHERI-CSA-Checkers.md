@@ -56,7 +56,8 @@ See _CHERI C/C++ Programming Guide_ §4.2.3.
 
 | Option | Type | Default | Description |
 | :----- | :--- | :------ | :---------- |
-| ShowFixIts|bool|false|Enable fix-it hints for this checker|
+| `ShowFixIts` | `bool` | `false` |Enable fix-it hints for this checker|
+| `ReportForAmbiguousProvenance` | `bool` | `true` | Report for binary operations with ambiguous provenance for which the default capability derivation from LHS is fine. Automatically set to `false` if `[-Wcheri-provenance]` compiler warning is disabled.
 
 **Example:**
 ```bash
@@ -85,9 +86,28 @@ See _CHERI C/C++ Programming Guide_ §4.2.
 
 | Option | Type | Default | Description |
 | :----- | :--- | :------ | :---------- |
-| ReportForCharPtr|bool|true| Report tag-stripping copy for char* function parameters. Suppression of warnings                                                     for C-strings is used to reduce the number of false alarms, but it's not very reliable|
+| `ReportForCharPtr` | `bool` | `true` | Report tag-stripping copy for `char*` function parameters. Suppression of warnings                                                     for C-strings is currently used to reduce the number of false alarms, but it's not very reliable|
 
 **Example:**
 ```bash
 -analyzer-config cheri.CapabilityCopy:ReportForCharPtr=true
+```
+
+# Pointer Size Assumptions
+
+**cheri.PointerSizeAssumptions**
+
+This checker detects code where the pointer size was checked against constant, 
+but the case of capabilities was not addressed explicitly.
+
+**Example:**
+```c
+long i64;
+void *p;
+// This code fails to consider the case of 128-bit pointers
+if (sizeof(i64) == sizeof(p)) { 
+  // [...]
+} else {
+  // [...]  
+}
 ```
