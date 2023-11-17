@@ -59,6 +59,17 @@ See _CHERI C/C++ Programming Guide_ §4.2.2.
 
 See _CHERI C/C++ Programming Guide_ §4.2.3.
 
+## Reported Bug Types
+
+| BugType | Notes |
+| :------ | :---- |
+| CHERI-incompatible pointer arithmetic  | RHS and LHS are `(u)intptr_t` values derived from pointers |
+| Capability derived from wrong argument | RHS is a `(u)intptr_t` value derived from pointer (LHS is NULL-derived or unknown) |
+| Binary operation with ambiguous provenance | RHS is NULL-derived or unknown |
+| Invalid capability used as pointer | `(u)intptr_t` value derived from NULL cast to pointer type |
+| Capability with ambiguous provenance used as pointer | Result of an `(u)intptr_t` binary operation with ambiguous provenance cast to pointer type |
+| Pointer difference as capability | RHS and LHS of a subtraction operation are `(u)intptr_t` values derived from pointers |
+
 ## Options
 
 | Option | Type | Default | Description |
