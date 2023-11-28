@@ -86,8 +86,15 @@ See _CHERI C/C++ Programming Guide_ §4.2.3.
 
 **cheri.CapabilityCopy**
 
-Detects tag-stripping loads and stores that may be used to copy or swap capabilities
+* Detects tag-stripping loads and stores that may be used to copy or swap capabilities.
+* Detects capability representation bytes being used in binary operator (e.g. as the input to a hash function or similar computations).
 
+| BugType | Notes |
+| :------ | :---- |
+| Tag-stripping copy of capability | _CHERI C/C++ Programming Guide_ §4.2 |
+| Part of capability value used in binary operator | _CHERI C/C++ Programming Guide_ §4.6 |
+
+**Example:**
 ```c
 void memcpy_impl(void* src0, void *dst0, size_t len) {
   char *src = src0;
@@ -97,8 +104,6 @@ void memcpy_impl(void* src0, void *dst0, size_t len) {
     *dst++ = *src++; // Tag-stripping store of a capability
 }
 ```
-
-See _CHERI C/C++ Programming Guide_ §4.2.
 
 ## Options
 
@@ -129,3 +134,7 @@ if (sizeof(i64) == sizeof(p)) {
   // [...]  
 }
 ```
+
+| BugType | Notes |
+| :------ | :---- |
+| Only a limited number of pointer sizes checked | AST-checker|
