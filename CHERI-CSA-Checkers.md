@@ -1,8 +1,24 @@
+# Table of Content
+
+- [Pointer Alignment ](#pointer-alignment)
+- [Provenance Source](#provenance-source)
+- [Capability Copy](#capability-copy)
+- [Pointer Size Assumptions](#pointer-size-assumptions)
+- [Subobject Representability](#subobject-representability)
+- [Allocation](#allocation)
+
 # Pointer Alignment 
 
 **optin.portability.PointerAlignment**
 
-Reports pointer casts of underaligned values to types with strict alignment requirements.
+Reports 
+* Pointer casts of underaligned values to types with strict alignment requirements
+* Not capability-aligned pointer (potentially) used as capability storage
+* Copying capabilities through underaligned memory
+
+See _CHERI C/C++ Programming Guide_ §4.2.2.
+
+## 1. Pointer casts
 
 Special case for CHERI: casts to pointer to capability. Storing capabilities at not capability-aligned addressed will result in stored capability losing its tag.
 
@@ -39,14 +55,54 @@ struct S { // aligned as (void*)
 uintptr_t *t = (uintptr_t*)&s.f;
 ```
 
-See _CHERI C/C++ Programming Guide_ §4.2.2.
-
-## Reported Bug Types
-
 | BugType | Category | Notes |
 | :------ | :------- | :---- |
 | Cast increases required alignment | Type Error | |
 | Cast increases required alignment to capability alignment | CHERI portability | Special case for CHERI |
+
+## 2. Not capability-aligned pointer used as capability storage
+
+**Example:**
+```c
+char extra[100]; // Aligned to 1 byte
+void alloc(void** p) {
+  // Warn: Pointer value aligned to a 1 byte boundary stored as value 
+  // of type 'intptr_t * __capability'. Memory pointed by it is 
+  // supposed to hold capabilities, for which 16-byte capability alignment
+  // will be required
+  *p = extra;
+}
+
+intptr_t *test_assign(void) {
+  intptr_t *cp;
+  alloc((void**)&cp); // call
+  return cp;
+}
+```
+
+| BugType | Category | Notes |
+| :------ | :------- | :---- |
+| Not capability-aligned pointer used as capability storage | CHERI portability | |
+| Not capability-aligned pointer stored as `void*` | CHERI portability | Assuming `void*` can be used as capability storage |
+
+## 3. Copying capabilities through underaligned memory
+
+**Example:**
+```c
+char a[100]; // Aligned to 1 byte
+void foo(intptr_t *pCap, size_t n) {
+  // Warn: Destination memory object pointed by 'intptr_t * __capability'
+  // pointer is supposed to contain capabilities that require 16-byte
+  // capability alignment. Source address alignment is 1, which means that
+  // copied object may have its capabilities tags stripped earlier 
+  // due to underaligned storage
+  memcpy(pCap, a, n);
+}
+```
+
+| BugType | Category | Notes |
+| :------ | :------- | :---- |
+| Copying capabilities through underaligned memory | CHERI portability | |
 
 # Provenance Source
 
@@ -66,9 +122,10 @@ See _CHERI C/C++ Programming Guide_ §4.2.3.
 | CHERI-incompatible pointer arithmetic  | RHS and LHS are `(u)intptr_t` values derived from pointers |
 | Capability derived from wrong argument | RHS is a `(u)intptr_t` value derived from pointer (LHS is NULL-derived or unknown) |
 | Binary operation with ambiguous provenance | RHS is NULL-derived or unknown |
-| Invalid capability used as pointer | `(u)intptr_t` value derived from NULL cast to pointer type |
+| NULL-derived capability: loss of provenance | `(u)intptr_t` value derived from NULL cast to pointer type |
+| NULL-derived capability used as pointer | Pointer passed through non‑capability integer type |
 | Capability with ambiguous provenance used as pointer | Result of an `(u)intptr_t` binary operation with ambiguous provenance cast to pointer type |
-| Pointer difference as capability | RHS and LHS of a subtraction operation are `(u)intptr_t` values derived from pointers |
+
 
 ## Options
 
@@ -138,3 +195,61 @@ if (sizeof(i64) == sizeof(p)) {
 | BugType | Notes |
 | :------ | :---- |
 | Only a limited number of pointer sizes checked | AST-checker|
+
+# Subobject Representability
+
+**cheri.SubObjectRepresentability**
+
+This checker detects record fields that will not have precise bounds when compiled with `-cheri-bounds=subobject-safe` due to big size and underaligned offset, as narrowed capability will not be representable.
+
+See _CHERI C/C++ Programming Guide_ §4.3.3, §7.5.
+
+**Example:**
+```c
+struct rte_lpm6 {
+  struct rte_lpm6_external ext;	// 32/32 bytes exposed (may expose capability!)
+  char name[RTE_LPM6_NAMESIZE]; // 32/32 bytes exposed
+  uint32_t max_rules;    // 32/32 bytes exposed
+  uint32_t used_rules;   //  4/4 bytes exposed
+  uint32_t number_tbl8s; //  4/4 bytes exposed
+  // Warn: Field 'tbl24' of type 'struct rte_lpm6_tbl_entry[16777216]'
+  // (size 67108864) requires 32768 byte alignment for precise bounds;
+  // field offset is 128 (aligned to 128); Current bounds: 0-67141632
+  struct rte_lpm6_tbl_entry tbl24[RTE_LPM6_TBL24_NUM_ENTRIES]
+  ...
+```
+
+| BugType | Notes |
+| :------ | :---- |
+| Address taken of a field with imprecise subobject bounds | |
+| Field with imprecise subobject bounds | superset for previous warning |
+
+# Allocation
+
+**alpha.cheri.Allocation**
+
+This checker detects unrelated objects being allocated as adjacent suballocations of the bigger memory allocation.
+It reports situations when an address of such object escapes the function and suggests narrowing the bounds of the escaping capability, so it covers only the current suballocation, following the principle of least privilege.
+
+See _CHERI C/C++ Programming Guide_ §7.3
+
+**Example:**
+```c
+struct S2 * foo(int n1, int n2) {
+  struct S1 *p1 = malloc(sizeof(struct S1)*n1 + sizeof(struct S2)*n2);
+  struct S2 *p2 = (struct S2 *)(p1+n1);
+  // Warn: Pointer to suballocation returned from function
+  // (consider narrowing the bounds for suballocation)
+  return p2;
+}
+```
+
+| BugType | Notes |
+| :------ | :---- |
+| Allocation partitioning | static, stack, heap allocations |
+| Unknown allocation partitioning | untracked allocations |
+
+
+| Option | Type | Default | Description |
+| :----- | :--: | :-----: | :---------- |
+| `ReportForUnknownAllocations` | `bool` | `true` |Report for unknown allocations|
