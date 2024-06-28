@@ -2,16 +2,16 @@
 | Warning description | Checker | Explanation |
 | :------------------ | :------ | :--- |
 |Storing capabilities at unaligned addresses| [optin.portability.PointerAlignment](CHERI-CSA-Checkers#pointer-alignment) | _CHERI C/C++ Programming Guide_ §4.2.2 | 
+|Copying capabilities through underaligned memory| [optin.portability.PointerAlignment](CHERI-CSA-Checkers#pointer-alignment) | _CHERI C/C++ Programming Guide_ §4.2.2 | 
 |Capability‑unaware implementation of copy/swap routines| [cheri.CapabilityCopy](CHERI-CSA-Checkers#capability-copy) | _CHERI C/C++ Programming Guide_ §4.2 |
 |Pointer passed through non‑capability integer type| [cheri.ProvenanceSource](CHERI-CSA-Checkers#provenance-source) | _CHERI C/C++ Programming Guide_ §4.2.3 |
 
 ### Provenance issues with `(u)intptr_t`
 | Warning description | Checker | Explanation |
 | :------------------ | :------ | :--- |
-|Invalid (`NULL`‑derived) capability used as pointer| [cheri.ProvenanceSource](CHERI-CSA-Checkers#provenance-source) | _CHERI C/C++ Programming Guide_ §4.2.3 |
+|`NULL`-derived capability used as pointer| [cheri.ProvenanceSource](CHERI-CSA-Checkers#provenance-source) | _CHERI C/C++ Programming Guide_ §4.2.3 |
 |`(u)intptr_t` arithmetic with ambiguous provenance source | [cheri.ProvenanceSource](CHERI-CSA-Checkers#provenance-source) | _CHERI C/C++ Programming Guide_ §4.2.3 |
 |`(u)intptr_t` value with ambiguous provenance used as pointer | [cheri.ProvenanceSource](CHERI-CSA-Checkers#provenance-source) | _CHERI C/C++ Programming Guide_ §4.2.3 |
-|Pointer difference as `(u)intptr_t` capability| [cheri.ProvenanceSource](CHERI-CSA-Checkers#provenance-source) |
 
 ### CHERI‑incompatible patterns
 | Warning description | Checker | Explanation |
@@ -29,7 +29,9 @@
 ### Other
 | Warning description | Checker | Explanation |
 | :------------------ | :------ | :--- |
+| Field with imprecise subobject bounds | [cheri.SubObjectRepresentability](CHERI-CSA-Checkers#subobject-representability) | _CHERI C/C++ Programming Guide_ §4.3.3, §7.5 |
 |Part of capability value used in binary operator| [cheri.CapabilityCopy](CHERI-CSA-Checkers#capability-copy) | _CHERI C/C++ Programming Guide_ §4.6 |
+|Capability bounds should be narrowed before escape|[alpha.cheri.Allocation](CHERI-CSA-Checkers#allocation)|_CHERI C/C++ Programming Guide_ §7.3|
 
 
 ***
